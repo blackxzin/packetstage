@@ -1,0 +1,13 @@
+.root { -fx-font-family: "DejaVu Sans"; -fx-font-size: 12px; -fx-base: #eaf0f2; -fx-background: #f5f8f9; -fx-focus-color: #17867e; }
+.header { -fx-background-color: #172a38; }
+.header .label { -fx-text-fill: #dce7e9; }
+.brand { -fx-font-weight: bold; -fx-font-size: 22px; }
+.heading { -fx-font-size: 15px; -fx-font-weight: bold; -fx-text-fill: #183749; }
+.metric-head { -fx-font-weight: bold; -fx-text-fill: #355a67; }
+.clock { -fx-background-color: #dceeea; -fx-padding: 3 9; -fx-background-radius: 5; -fx-text-fill: #11564d; -fx-font-weight: bold; }
+.button, .combo-box { -fx-background-radius: 5; -fx-padding: 6 9; -fx-cursor: hand; }
+.button.accent { -fx-background-color: #126a63; -fx-text-fill: white; }
+.button.accent:hover { -fx-background-color: #185851; }
+.list-cell { -fx-padding: 6 12; }
+.list-cell:filled:selected { -fx-background-color: #286e70; -fx-text-fill: white; }
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: #f5f8f9; }

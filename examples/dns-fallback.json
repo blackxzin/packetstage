@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "Fallback de DNS",
+  "nodes": [
+    { "id": "cliente", "name": "Cliente", "type": "CLIENT", "x": 120, "y": 240, "available": true, "responseDelayMs": 0 },
+    { "id": "dns-principal", "name": "DNS Principal", "type": "DNS_RESOLVER", "x": 420, "y": 100, "available": false, "responseDelayMs": 0 },
+    { "id": "dns-secundario", "name": "DNS Secundário", "type": "DNS_RESOLVER", "x": 420, "y": 380, "available": true, "responseDelayMs": 0 },
+    { "id": "api", "name": "API", "type": "HTTP_SERVER", "x": 720, "y": 240, "available": true, "responseDelayMs": 0 }
+  ],
+  "links": [
+    { "from": "cliente", "to": "dns-principal", "latencyMs": 20 },
+    { "from": "dns-principal", "to": "cliente", "latencyMs": 20 },
+    { "from": "cliente", "to": "dns-secundario", "latencyMs": 20 },
+    { "from": "dns-secundario", "to": "cliente", "latencyMs": 20 },
+    { "from": "cliente", "to": "api", "latencyMs": 20 },
+    { "from": "api", "to": "cliente", "latencyMs": 20 }
+  ],
+  "request": {
+    "clientId": "cliente",
+    "hostname": "api.exemplo.com",
+    "primaryResolverId": "dns-principal",
+    "secondaryResolverId": "dns-secundario",
+    "serverId": "api",
+    "dnsTimeoutMs": 3000
+  }
+}
