@@ -1,8 +1,29 @@
 # PacketStage
 
+[![CI](https://github.com/blackxzin/packetstage/actions/workflows/ci.yml/badge.svg)](https://github.com/blackxzin/packetstage/actions/workflows/ci.yml)
+[![Licença: Apache 2.0](https://img.shields.io/badge/licen%C3%A7a-Apache%202.0-blue.svg)](LICENSE)
+
 Simulador visual de redes, open source, escrito em Java. Monte uma rede virtual, rode uma requisição, acompanhe os eventos na tela e volte a um instante anterior para testar outra decisão. O diferencial: **comparar duas execuções que começaram no mesmo ponto**.
 
 Aplicação desktop, 100% offline — toda a comunicação acontece dentro do simulador.
+
+## Open source, livre para estudar e usar
+
+O PacketStage é **100% open source** sob a licença [Apache 2.0](LICENSE). Isso significa que você pode, sem pedir permissão:
+
+- **Estudar** — usar em aulas, trabalhos, cursos e estudos individuais de redes, DNS, HTTP, timeouts e sistemas distribuídos.
+- **Ensinar** — professores podem usar a demo e criar cenários próprios para mostrar o que acontece quando um servidor cai ou um timeout está mal configurado.
+- **Usar e adaptar** — em projetos pessoais, acadêmicos ou comerciais, inclusive modificando o código.
+- **Contribuir** — novos cenários, correções e melhorias são bem-vindos (veja [CONTRIBUTING.md](CONTRIBUTING.md)).
+
+A única exigência da licença é manter o aviso de copyright e a cópia da licença ao redistribuir.
+
+### Por que é bom para aprender
+
+- Você **vê** cada mensagem atravessando a rede, com o horário exato em que ela sai e chega.
+- A linha do tempo **explica por que a requisição está esperando**.
+- Dá para **voltar no tempo**, mudar uma decisão (por exemplo, o timeout do DNS) e **comparar** o resultado com a execução original, lado a lado.
+- O motor é Java puro, determinístico e bem testado: um bom exemplo de simulação por eventos discretos para ler e estudar.
 
 ## Requisitos
 
@@ -12,6 +33,8 @@ Aplicação desktop, 100% offline — toda a comunicação acontece dentro do si
 ## Como rodar
 
 ```bash
+git clone https://github.com/blackxzin/packetstage.git
+cd packetstage
 ./gradlew :desktop:run     # abre a aplicação
 ./gradlew build            # compila e roda todos os testes
 ```
@@ -67,4 +90,4 @@ Protocolos adicionais, roteamento dinâmico e plugins.
 
 ## Licença
 
-[Apache 2.0](LICENSE)
+[Apache 2.0](LICENSE) — livre para estudar, usar, modificar e distribuir.
