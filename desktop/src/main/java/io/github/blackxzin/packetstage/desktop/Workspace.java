@@ -26,6 +26,8 @@ final class Workspace extends BorderPane {
         graph = new TopologyView(actions);
         Label title = new Label("PacketStage");
         title.getStyleClass().add("brand");
+        title.setMinWidth(Region.USE_PREF_SIZE);
+        scenarioName.setMinWidth(Region.USE_PREF_SIZE);
         FlowPane headerActions = new FlowPane(6,6,open,save);
         HBox header = row(title, new Separator(Orientation.VERTICAL), scenarioName, spacer(), headerActions);
         header.getStyleClass().add("header");
@@ -79,7 +81,7 @@ final class Workspace extends BorderPane {
         scroll.setPrefWidth(240);
         scroll.setMaxWidth(280);
         SplitPane body = new SplitPane(left,scroll);
-        body.setDividerPositions(.68);
+        body.setDividerPositions(.80);
         setCenter(body);
         status.setPadding(new Insets(6,14,6,14));
         setBottom(status);
