@@ -23,7 +23,7 @@ final class TopologyView extends Region {
         void move(String id, double x, double y);
     }
 
-    private static final double BOX_WIDTH = 114, BOX_HEIGHT = 50;
+    private static final double BOX_WIDTH = 114, BOX_HEIGHT = 50, MARGIN = 16;
 
     private final Canvas canvas = new Canvas();
     private final Actions actions;
@@ -98,8 +98,8 @@ final class TopologyView extends Region {
         minY = devices.stream().mapToDouble(Device::y).min().orElse(0);
         double rangeX = devices.stream().mapToDouble(Device::x).max().orElse(0)-minX;
         double rangeY = devices.stream().mapToDouble(Device::y).max().orElse(0)-minY;
-        double topologyWidth = Math.max(1,rangeX)+BOX_WIDTH;
-        double topologyHeight = Math.max(1,rangeY)+BOX_HEIGHT;
+        double topologyWidth = Math.max(1,rangeX)+BOX_WIDTH+2*MARGIN;
+        double topologyHeight = Math.max(1,rangeY)+BOX_HEIGHT+2*MARGIN;
         scale = Math.min(1, Math.min(getWidth()/topologyWidth, getHeight()/topologyHeight));
         offsetX = (getWidth()-rangeX*scale)/2;
         offsetY = (getHeight()-rangeY*scale)/2;
@@ -152,7 +152,7 @@ final class TopologyView extends Region {
                           new double[]{b.getY(),base.getY()+side.getY(),base.getY()-side.getY()},3);
         }
         double boxW = BOX_WIDTH*scale, boxH = BOX_HEIGHT*scale;
-        double nameFont = Math.max(8,13*scale), typeFont = Math.max(7,11*scale);
+        double nameFont = Math.max(10,13*scale), typeFont = Math.max(9,11*scale);
         for (Device d : devices) {
             Point2D p = point(d);
             double x=p.getX(), y=p.getY();
